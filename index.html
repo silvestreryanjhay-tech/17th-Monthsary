@@ -26,8 +26,6 @@ figcaption{margin-top:14px;font-style:italic;font-size:1.4rem}
 .letter h1{color:#8d0f1f}
 .petal{position:fixed;top:-30px;width:14px;height:16px;border-radius:80% 10% 70% 20%;background:linear-gradient(135deg,#c4162c,#5c0512);pointer-events:none;animation:fall linear infinite}
 @keyframes fall{to{transform:translate(70px,112vh) rotate3d(1,1,.6,720deg)}}
-#music{position:fixed;right:16px;bottom:16px;z-index:10;background:#0b0304cc;margin:0;padding:10px 14px;font-size:.65rem}
-#music:hover{color:#1a0507;background:#f3e6dc}
 @media (prefers-reduced-motion:reduce){.petal{display:none}}
 </style>
 </head>
@@ -70,7 +68,6 @@ figcaption{margin-top:14px;font-style:italic;font-size:1.4rem}
 
 </main>
 <audio id="song" src="music.mp3/One%20Love.mp3" loop preload="auto"></audio>
-<button class="btn" id="music">Sound off</button>
 
 <script>
 const PHOTOS = [
@@ -175,14 +172,10 @@ function show(id){
 }
 document.querySelectorAll("[data-go]").forEach(b => b.onclick = () => show(b.dataset.go));
 
-/* sound on/off */
-function music(on){
-  if(!on) return song.pause();
+/* music starts when Open is clicked */
+function music(){
   song.play().catch(e => alert("Hindi ma-play ang kanta (" + e.name + "). Check ang file name at folder."));
 }
-song.onplay = () => $("music").textContent = "Sound on";
-song.onpause = () => $("music").textContent = "Sound off";
-$("music").onclick = () => music(song.paused);
 
 function petals(){
   for(let i = 0; i < 9; i++){
@@ -194,7 +187,7 @@ function petals(){
     document.body.appendChild(p);
   }
 }
-$("open").onclick = () => { music(true); petals(); show("flowers"); };
+$("open").onclick = () => { music(); petals(); show("flowers"); };
 
 /* slideshow: tap photo for next */
 function go(n){
