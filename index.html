@@ -40,7 +40,7 @@ details{text-align:left;margin:12px 0;cursor:pointer}
 summary{font-weight:700}
 .float{position:fixed;bottom:-30px;pointer-events:none;animation:up linear forwards}
 @keyframes up{to{transform:translateY(-115vh) rotate(40deg);opacity:0}}
-#music{position:fixed;right:14px;bottom:14px;z-index:5;width:48px;height:48px;border-radius:50%;border:0;background:#ff5c8a;font-size:22px}
+#music{position:fixed;right:14px;bottom:14px;z-index:10;border:0;border-radius:99px;padding:13px 20px;background:#ff5c8a;color:#fff;font:700 1rem 'Nunito',sans-serif;cursor:pointer;box-shadow:0 6px 16px rgba(0,0,0,.35)}
 </style>
 </head>
 <body>
@@ -99,8 +99,8 @@ summary{font-weight:700}
 </section>
 
 </main>
-<audio id="song" src="music.mp3" loop></audio>
-<button id="music" hidden aria-label="Music on or off">🔊</button>
+<audio id="song" src="music.mp3" loop preload="auto"></audio>
+<button id="music">🔇 Sound Off</button>
 
 <script>
 const START = new Date("2025-06-22T00:00:00+08:00");
@@ -135,15 +135,18 @@ function show(id){
 }
 document.querySelectorAll("[data-go]").forEach(b => b.onclick = () => show(b.dataset.go));
 
+/* sound on/off */
 function music(on){
-  if(on) song.play().catch(() => $("music").textContent = "🔇");
-  else song.pause();
+  if(!on) return song.pause();
+  song.volume = 1;
+  song.play().catch(e => alert("Hindi ma-play ang music.mp3 (" + e.name + "). Check ang file name at folder."));
 }
-song.onplay = () => $("music").textContent = "🔊";
-song.onpause = () => $("music").textContent = "🔇";
+song.onplay = () => $("music").textContent = "🔊 Sound On";
+song.onpause = () => $("music").textContent = "🔇 Sound Off";
 $("music").onclick = () => music(song.paused);
-$("open").onclick = () => { $("music").hidden = false; music(true); hearts(25); show("slides"); };
+$("open").onclick = () => { music(true); hearts(25); show("slides"); };
 
+/* slideshow */
 PHOTOS.forEach((p,i) => {
   const dot = document.createElement("button");
   dot.setAttribute("aria-label","Photo "+(i+1));
@@ -169,6 +172,7 @@ $("photo").ontouchend = e => {
 $("photo").onclick = () => { go(cur+1); play(); };
 go(0);
 
+/* counter */
 function tick(){
   const t = Math.max(0, Math.floor((Date.now() - START) / 1000));
   $("d").textContent = Math.floor(t/86400);
@@ -178,6 +182,7 @@ function tick(){
 }
 tick(); setInterval(tick, 1000);
 
+/* reasons */
 REASONS.forEach((r,i) => {
   const b = document.createElement("button");
   b.textContent = i+1;
@@ -185,6 +190,7 @@ REASONS.forEach((r,i) => {
   $("grid").appendChild(b);
 });
 
+/* floating hearts */
 function hearts(n){
   for(let i=0;i<n;i++){
     const h = document.createElement("span");
