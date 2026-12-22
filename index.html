@@ -99,7 +99,7 @@ summary{font-weight:700}
 </section>
 
 </main>
-<audio id="song" src="music.mp3" loop preload="auto"></audio>
+<audio id="song" src="music.mp3/One%20Love.mp3" loop preload="auto"></audio>
 <button id="music">🔇 Sound Off</button>
 
 <script>
@@ -139,7 +139,7 @@ document.querySelectorAll("[data-go]").forEach(b => b.onclick = () => show(b.dat
 function music(on){
   if(!on) return song.pause();
   song.volume = 1;
-  song.play().catch(e => alert("Hindi ma-play ang music.mp3 (" + e.name + "). Check ang file name at folder."));
+  song.play().catch(e => alert("Hindi ma-play ang kanta (" + e.name + "). Check ang file name at folder."));
 }
 song.onplay = () => $("music").textContent = "🔊 Sound On";
 song.onpause = () => $("music").textContent = "🔇 Sound Off";
