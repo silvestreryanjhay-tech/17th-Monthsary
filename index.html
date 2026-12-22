@@ -2,45 +2,42 @@
 <html lang="en">
 <head>
 <meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Happy 18th Monthsary</title>
 <link href="https://fonts.googleapis.com/css2?family=Dancing+Script:wght@700&family=Caveat:wght@500;700&family=Nunito:wght@400;700&display=swap" rel="stylesheet">
 <style>
 *{box-sizing:border-box}
-body{margin:0;min-height:100vh;font-family:'Nunito',sans-serif;color:#fff0f4;background:linear-gradient(-45deg,#2b0a24,#5b1644,#8e2457,#2a1248);background-size:300% 300%;animation:sky 16s ease infinite;overflow-x:hidden}
-@keyframes sky{50%{background-position:100% 50%}}
-main{position:relative;z-index:1;max-width:560px;margin:auto;padding:36px 18px 90px}
-section{display:none;text-align:center}
-section.on{display:block;animation:in .8s ease}
+body{margin:0;min-height:100vh;font-family:'Nunito',sans-serif;color:#fff0f4;text-align:center;background:radial-gradient(circle at 50% 35%,#7a1f55,#2b0a24 60%,#12040f);overflow-x:hidden}
+main{max-width:520px;margin:auto;padding:30px 18px 90px}
+section{display:none}
+section.on{display:block;animation:in 1s ease}
 @keyframes in{from{opacity:0;transform:translateY(24px)}}
-h1,h2{font-family:'Dancing Script',cursive;color:#ffc2d4;margin:0 0 10px;line-height:1.25}
-h1{font-size:2.8rem}h2{font-size:2.3rem}
-.glass{background:rgba(255,255,255,.1);border:1px solid rgba(255,255,255,.2);border-radius:22px;padding:20px;backdrop-filter:blur(8px)}
-.btn{font:700 1rem 'Nunito',sans-serif;color:#fff;background:linear-gradient(90deg,#ff5c8a,#ff8e72);border:0;border-radius:99px;padding:14px 30px;margin-top:26px;cursor:pointer;box-shadow:0 8px 24px rgba(255,92,138,.45)}
-.heart{font-size:120px;background:none;border:0;cursor:pointer;animation:beat 1.3s infinite}
-@keyframes beat{15%{transform:scale(1.15)}30%{transform:scale(1)}45%{transform:scale(1.1)}}
-.polaroid{background:#fff;padding:12px 12px 6px;border-radius:8px;transform:rotate(-2deg);box-shadow:0 20px 45px rgba(0,0,0,.4)}
-.polaroid img{display:block;width:100%;aspect-ratio:4/5;max-height:58vh;object-fit:cover;background:#ffd3de;color:#5b1644}
+h1{font:700 2.7rem/1.25 'Dancing Script',cursive;color:#ffc2d4;margin:0 0 8px}
+.btn{font:700 1rem 'Nunito',sans-serif;color:#fff;background:linear-gradient(90deg,#ff5c8a,#ff8e72);border:0;border-radius:99px;padding:15px 32px;margin-top:24px;cursor:pointer;box-shadow:0 8px 24px rgba(255,92,138,.45)}
+#intro{padding-top:18vh}
+.gift{font-size:130px;background:none;border:0;cursor:pointer;animation:shake 2s infinite}
+@keyframes shake{0%,60%,100%{transform:none}65%,75%,85%{transform:rotate(-9deg)}70%,80%{transform:rotate(9deg)}}
+
+/* 3D bouquet */
+.bouquet{position:relative;height:420px;max-width:360px;margin:0 auto}
+.stem{position:absolute;bottom:0;left:50%;width:7px;border-radius:9px;background:linear-gradient(#5fae63,#245c34);transform-origin:bottom}
+.flower{position:absolute;width:0;height:0;perspective:700px}
+.head{position:absolute;transform-style:preserve-3d;animation:sway 7s ease-in-out infinite alternate}
+@keyframes sway{from{transform:rotateX(48deg) rotateZ(-25deg)}to{transform:rotateX(38deg) rotateZ(25deg)}}
+.petal{position:absolute;left:calc(var(--w) / -2);top:calc(var(--h) * -1);width:var(--w);height:var(--h);border-radius:50% 50% 45% 45% / 65% 65% 35% 35%;background:radial-gradient(ellipse at 50% 100%,var(--c1),var(--c2) 75%);box-shadow:inset 0 0 8px rgba(255,255,255,.45);transform-origin:50% 100%;animation:bloom 2.6s cubic-bezier(.2,.8,.3,1) both}
+@keyframes bloom{from{transform:rotateZ(var(--a)) rotateX(-90deg) scale(.1)}to{transform:rotateZ(var(--a)) rotateX(var(--t))}}
+.core{position:absolute;left:-13px;top:-13px;width:26px;height:26px;border-radius:50%;background:radial-gradient(#fff3b0,#f2a93b);transform:translateZ(14px)}
+
+.polaroid{background:#fff;padding:12px 12px 6px;border-radius:8px;transform:rotate(-2deg);box-shadow:0 20px 45px rgba(0,0,0,.5);margin-top:14px}
+.polaroid img{display:block;width:100%;aspect-ratio:4/5;max-height:60vh;object-fit:cover;background:#ffd3de;color:#5b1644}
 .polaroid img.fade{animation:fade .8s}
 @keyframes fade{from{opacity:0;transform:scale(1.05)}}
 .polaroid p{font:700 1.6rem 'Caveat',cursive;color:#5b1644;margin:8px 0}
-#dots{margin-top:18px}
-#dots button{width:11px;height:11px;border-radius:99px;border:0;margin:0 5px;padding:0;background:rgba(255,255,255,.35);transition:.3s}
-#dots button.on{width:28px;background:#ff8fab}
-.letter{background:#fff8f3;color:#4a1630;text-align:left;border-radius:14px;padding:28px 24px;box-shadow:0 20px 45px rgba(0,0,0,.35);font:500 1.45rem/1.45 'Caveat',cursive}
-.letter h2{color:#d93668}
-.clock{display:grid;grid-template-columns:repeat(4,1fr);gap:8px;margin:18px 0}
-.clock div{padding:12px 2px}
-.clock b{display:block;font-size:1.6rem;font-variant-numeric:tabular-nums}
-.grid{display:grid;grid-template-columns:repeat(6,1fr);gap:8px;margin:18px 0}
-.grid button{aspect-ratio:1;border-radius:14px;border:1px solid rgba(255,255,255,.3);background:rgba(255,255,255,.1);color:#fff;font-weight:700;cursor:pointer}
-.grid button.done{background:#ff5c8a}
-#reason{min-height:90px;font:700 1.5rem 'Caveat',cursive;display:grid;place-items:center}
-details{text-align:left;margin:12px 0;cursor:pointer}
-summary{font-weight:700}
-.float{position:fixed;bottom:-30px;pointer-events:none;animation:up linear forwards}
-@keyframes up{to{transform:translateY(-115vh) rotate(40deg);opacity:0}}
-#music{position:fixed;right:14px;bottom:14px;z-index:10;border:0;border-radius:99px;padding:13px 20px;background:#ff5c8a;color:#fff;font:700 1rem 'Nunito',sans-serif;cursor:pointer;box-shadow:0 6px 16px rgba(0,0,0,.35)}
+.letter{background:#fff8f3;color:#4a1630;text-align:left;border-radius:14px;padding:28px 24px;box-shadow:0 20px 45px rgba(0,0,0,.4);font:500 1.5rem/1.45 'Caveat',cursive}
+.letter h1{color:#d93668}
+.float{position:fixed;top:-40px;pointer-events:none;z-index:5;animation:fall linear forwards}
+@keyframes fall{to{transform:translate(40px,115vh) rotate(420deg)}}
+#music{position:fixed;right:14px;bottom:14px;z-index:10;border:0;border-radius:99px;padding:13px 20px;background:#ff5c8a;color:#fff;font:700 1rem 'Nunito',sans-serif;cursor:pointer}
 </style>
 </head>
 <body>
@@ -48,54 +45,35 @@ summary{font-weight:700}
 
 <section id="intro" class="on">
   <h1>Hi Babyyy,</h1>
-  <p>I made something for you. Tap the heart.</p>
-  <button class="heart" id="open" aria-label="Open">💝</button>
+  <p>May surprise ako sa'yo. Tap the gift.</p>
+  <button class="gift" id="open" aria-label="Open the gift">🎁</button>
+</section>
+
+<section id="flowers">
+  <h1>Surprise, Babyyy!</h1>
+  <p>Flowers for you, na hindi malalanta.</p>
+  <div class="bouquet" id="bouquet"></div>
+  <button class="btn" data-go="slides">See our moments 📸</button>
 </section>
 
 <section id="slides">
-  <h2>Our little moments</h2>
+  <h1>Our little moments</h1>
   <div class="polaroid">
     <img id="photo" alt="">
     <p id="cap"></p>
   </div>
-  <div id="dots"></div>
   <button class="btn" data-go="letter">Read my letter 💌</button>
 </section>
 
 <section id="letter">
   <div class="letter">
-    <h2>Dear Babyyy,</h2>
+    <h1>Dear Babyyy,</h1>
     <p>Eighteen months in, and what I love most is how easy it feels to be with you. We've learned each other's moods and ways, and somehow that makes every day with you feel like home.</p>
     <p>We're not perfect, and some days are heavy. But we keep showing up, talking things through, and choosing each other.</p>
     <p>Thank you for every effort you make for me, the loud ones and the quiet ones. I notice all of them.</p>
     <p>Let's keep chasing our dreams and cheer each other on when it gets tiring. I'm so proud of us.</p>
     <p>Happy 18th monthsary. I love you, today and always.<br><br>— Your Babyyy<br>P.S. Thank you for being my person.</p>
   </div>
-  <h2 style="margin-top:30px">Us, so far</h2>
-  <div class="clock">
-    <div class="glass"><b id="d">0</b>days</div>
-    <div class="glass"><b id="h">0</b>hours</div>
-    <div class="glass"><b id="m">0</b>mins</div>
-    <div class="glass"><b id="s">0</b>secs</div>
-  </div>
-  <button class="btn" data-go="reasons">18 reasons I love you</button>
-</section>
-
-<section id="reasons">
-  <h2>18 reasons I love you</h2>
-  <p>One for every month. Tap them all.</p>
-  <div class="grid" id="grid"></div>
-  <div class="glass" id="reason">Pick a number.</div>
-  <button class="btn" data-go="finale">One last thing</button>
-</section>
-
-<section id="finale">
-  <h2>Open when...</h2>
-  <details class="glass"><summary>you miss me 🥺</summary><p>Play our song, look at our photos, then message me. I want to hear from you.</p></details>
-  <details class="glass"><summary>you're tired 😴</summary><p>Rest, babyyy. You've done enough for today. I'm proud of you.</p></details>
-  <details class="glass"><summary>we had a fight 🤍</summary><p>I'm still on your side. Let's talk when we're ready. It's us against the problem.</p></details>
-  <h1 style="margin-top:34px">Here's to many more months</h1>
-  <button class="btn" id="yes">Yes, forever 💍</button>
 </section>
 
 </main>
@@ -103,7 +81,6 @@ summary{font-weight:700}
 <button id="music">🔇 Sound Off</button>
 
 <script>
-const START = new Date("2025-06-22T00:00:00+08:00");
 const PHOTOS = [
   ["photos/1.jpg","Where it all started"],
   ["photos/2.jpg","My favorite smile"],
@@ -111,26 +88,54 @@ const PHOTOS = [
   ["photos/4.jpg","Best date ever"],
   ["photos/5.jpg","You and me, always"]
 ];
-const REASONS = [
-  "Your smile fixes my worst days.","You listen, really listen.",
-  "You make plain food taste better, just by sharing it.","Your laugh is my favorite sound.",
-  "You're kind, even when it's hard.","You believe in me when I forget to.",
-  "Your hugs feel like home.","You're beautiful inside and out.",
-  "Our inside jokes are the best jokes.","You're strong, and gentle too.",
-  "You care about the small things.","You're my best friend.",
-  "You make the future feel exciting.","You put up with my silly side.",
-  "Every date with you is my favorite.","You make me want to be better.",
-  "Because it's you. Always you.","Eighteen months later, I'd still choose you."
-];
-
 const $ = id => document.getElementById(id);
 const song = $("song");
 let cur = 0, timer;
 
+/* 3D flowers: [left %, top px, size, dark color, light color, delay s] */
+function bouquet(){
+  const box = $("bouquet");
+  box.innerHTML = "";
+  const list = [
+    [24,170,.72,"#7b3fc4","#e3c4ff",.5],
+    [76,165,.72,"#e0662f","#ffd6a8",.8],
+    [50,105,1,"#c3124f","#ff9dbb",.1],
+    [33,265,.62,"#d93668","#ffd1dd",1.1],
+    [68,268,.62,"#b81d6b","#ffb3e0",1.4]
+  ];
+  list.forEach(([x,y]) => {
+    const s = document.createElement("div");
+    const dx = (x - 50) / 100 * box.clientWidth, dy = 420 - y;
+    s.className = "stem";
+    s.style.height = Math.hypot(dx,dy) + "px";
+    s.style.transform = "translateX(-50%) rotate(" + Math.atan2(dx,dy) + "rad)";
+    box.appendChild(s);
+  });
+  list.forEach(([x,y,k,c1,c2,delay]) => {
+    const f = document.createElement("div"), head = document.createElement("div");
+    f.className = "flower"; head.className = "head";
+    f.style.left = x + "%"; f.style.top = y + "px";
+    /* [petals, width, height, tilt, offset angle] */
+    [[8,66,92,14,0],[7,54,74,38,22],[5,42,54,62,10]].forEach(([n,w,h,tilt,off],layer) => {
+      for(let i=0;i<n;i++){
+        const p = document.createElement("i");
+        p.className = "petal";
+        p.style.cssText = `--w:${w*k}px;--h:${h*k}px;--a:${off+i*360/n}deg;--t:${-tilt}deg;--c1:${c1};--c2:${c2};animation-delay:${delay+layer*.25}s`;
+        head.appendChild(p);
+      }
+    });
+    const core = document.createElement("div");
+    core.className = "core"; head.appendChild(core);
+    f.appendChild(head); box.appendChild(f);
+  });
+}
+
 function show(id){
   clearInterval(timer);
   document.querySelectorAll("section").forEach(s => s.classList.toggle("on", s.id === id));
-  if(id === "slides") play();
+  if(id === "flowers") bouquet();
+  if(id === "slides") timer = setInterval(() => go(cur+1), 4000);
+  if(id !== "intro") rain(30);
   scrollTo(0,0);
 }
 document.querySelectorAll("[data-go]").forEach(b => b.onclick = () => show(b.dataset.go));
@@ -138,73 +143,39 @@ document.querySelectorAll("[data-go]").forEach(b => b.onclick = () => show(b.dat
 /* sound on/off */
 function music(on){
   if(!on) return song.pause();
-  song.volume = 1;
   song.play().catch(e => alert("Hindi ma-play ang kanta (" + e.name + "). Check ang file name at folder."));
 }
 song.onplay = () => $("music").textContent = "🔊 Sound On";
 song.onpause = () => $("music").textContent = "🔇 Sound Off";
 $("music").onclick = () => music(song.paused);
-$("open").onclick = () => { music(true); hearts(25); show("slides"); };
+$("open").onclick = () => { music(true); show("flowers"); };
 
-/* slideshow */
-PHOTOS.forEach((p,i) => {
-  const dot = document.createElement("button");
-  dot.setAttribute("aria-label","Photo "+(i+1));
-  dot.onclick = () => { go(i); play(); };
-  $("dots").appendChild(dot);
-});
+/* slideshow: tap photo for next */
 function go(n){
-  cur = (n + PHOTOS.length) % PHOTOS.length;
+  cur = n % PHOTOS.length;
   const img = $("photo");
   img.src = PHOTOS[cur][0];
-  img.alt = PHOTOS[cur][1];
+  img.alt = $("cap").textContent = PHOTOS[cur][1];
   img.classList.remove("fade"); void img.offsetWidth; img.classList.add("fade");
-  $("cap").textContent = PHOTOS[cur][1];
-  [...$("dots").children].forEach((d,i) => d.classList.toggle("on", i === cur));
 }
-function play(){ clearInterval(timer); timer = setInterval(() => go(cur+1), 4000); }
-let x0 = 0;
-$("photo").ontouchstart = e => x0 = e.touches[0].clientX;
-$("photo").ontouchend = e => {
-  const dx = e.changedTouches[0].clientX - x0;
-  if(Math.abs(dx) > 40){ go(cur + (dx < 0 ? 1 : -1)); play(); }
-};
-$("photo").onclick = () => { go(cur+1); play(); };
+$("photo").onclick = () => { go(cur+1); clearInterval(timer); timer = setInterval(() => go(cur+1), 4000); };
 go(0);
 
-/* counter */
-function tick(){
-  const t = Math.max(0, Math.floor((Date.now() - START) / 1000));
-  $("d").textContent = Math.floor(t/86400);
-  $("h").textContent = Math.floor(t/3600)%24;
-  $("m").textContent = Math.floor(t/60)%60;
-  $("s").textContent = t%60;
-}
-tick(); setInterval(tick, 1000);
-
-/* reasons */
-REASONS.forEach((r,i) => {
-  const b = document.createElement("button");
-  b.textContent = i+1;
-  b.onclick = () => { $("reason").textContent = r; b.classList.add("done"); b.textContent = "♥"; };
-  $("grid").appendChild(b);
-});
-
-/* floating hearts */
-function hearts(n){
+/* falling petals */
+function rain(n){
   for(let i=0;i<n;i++){
     const h = document.createElement("span");
     h.className = "float";
-    h.textContent = ["💗","💖","🌸","✨"][i%4];
+    h.textContent = ["🌸","💗","🌷","✨"][i%4];
     h.style.left = Math.random()*95 + "%";
-    h.style.fontSize = 14 + Math.random()*22 + "px";
-    h.style.animationDuration = 4 + Math.random()*5 + "s";
+    h.style.fontSize = 14 + Math.random()*18 + "px";
+    h.style.animationDuration = 4 + Math.random()*4 + "s";
+    h.style.animationDelay = Math.random()*2 + "s";
+    h.style.marginTop = "-20px";
     document.body.appendChild(h);
-    setTimeout(() => h.remove(), 9500);
+    setTimeout(() => h.remove(), 10500);
   }
 }
-setInterval(() => hearts(1), 900);
-$("yes").onclick = () => { hearts(60); $("yes").textContent = "I love you, always 💕"; };
 </script>
 </body>
 </html>
